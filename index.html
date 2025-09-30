@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /> 
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Manager — Progress Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="card" aria-live="polite">
+      <header>
+        <h1>Task Manager — Progress Tracker</h1>
+        <p>Manage tasks, visualize progress, and store everything locally (no backend).</p>
+      </header>
+
+      <!-- Task Input -->
+      <section id="addSection">
+        <div class="form-row">
+          <input id="taskInput" type="text" placeholder="Add a new task (press Enter or +)" aria-label="New task" />
+          <select id="prioritySelect" aria-label="Priority">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="low">Low</option>
+          </select>
+          <input id="dueDate" type="date" aria-label="Due date"/>
+          <button id="addBtn" title="Add task">+</button>
+        </div>
+        <div class="form-row">
+          <input id="tagInput" type="text" placeholder="Add comma-separated tags (optional)" aria-label="Tags"/>
+          <button class="ghost" id="importSample">Sample</button>
+          <button class="ghost" id="clearAll">Clear All</button>
+        </div>
+      </section>
+
+      <!-- Filters & Search -->
+      <section class="controls">
+        <div>
+          <div class="filters">
+            <button data-filter="all" class="active">All</button>
+            <button data-filter="active">Active</button>
+            <button data-filter="completed">Completed</button>
+          </div>
+          <span class="pill small" id="countPill">0 tasks</span>
+        </div>
+
+        <div>
+          <input id="search" type="text" placeholder="Search..." />
+          <button class="ghost" id="clearCompleted">Clear Completed</button>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <main>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <!-- Progress Tracker -->
+    <aside class="card">
+      <div class="progress-wrap">
+        <div>
+          <h3>Progress</h3>
+          <p class="muted small">Overview of completed tasks</p>
+        </div>
+
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <i></i>
+        </div>
+
+        <div class="progress-stats">
+          <div>
+            <div class="muted small">Completed</div>
+            <div id="completedCount">0</div>
+            <div class="muted small">Total</div>
+            <div id="totalCount">0</div>
+          </div>
+
+          <div class="donut">
+            <svg viewBox="0 0 36 36" id="donutSvg">
+              <path fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3.5" d="M18 2.0845
+                a 15.9155 15.9155 0 0 1 0 31.831
+                a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              <path id="donutArc" fill="none" stroke="#67e8f9" stroke-width="3.5" stroke-linecap="round"
+                    d="M18 2.0845
+                       a 15.9155 15.9155 0 0 1 0 31.831
+                       a 15.9155 15.9155 0 0 1 0 -31.831"
+                    stroke-dasharray="0 100"></path>
+            </svg>
+            <div class="center" id="donutCenter">0%</div>
+          </div>
+        </div>
+
+        <div>
+          <h4>Quick Tips</h4>
+          <ul>
+            <li>Use tags to group tasks.</li>
+            <li>Sort or filter to focus — try "Active".</li>
+            <li>Data is stored locally in your browser.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
